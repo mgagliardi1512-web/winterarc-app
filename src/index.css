@@ -1,42 +1,37 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  html {
-    font-family: var(--font-sans);
+  html,
+  body {
     background-color: #090A0D;
     color: #F4F5F7;
+    overscroll-behavior-y: none;
     -webkit-tap-highlight-color: transparent;
   }
 
-  h1, h2, h3, .font-display {
-    font-family: var(--font-display);
-  }
-
-  .font-mono-num {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
+  #root {
+    min-height: 100dvh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
   }
 }
 
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+/* Fix bottom navigation bar clearance on iPhone PWA standalone */
+nav.fixed.bottom-0,
+footer.fixed.bottom-0,
+[class*="fixed"][class*="bottom-0"] {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px) !important;
 }
 
-.pt-safe {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+/* Fix sticky/fixed top header clearance under Dynamic Island */
+header.sticky.top-0,
+header.fixed.top-0,
+[class*="sticky"][class*="top-0"],
+[class*="fixed"][class*="top-0"] {
+  top: env(safe-area-inset-top, 0px) !important;
 }
