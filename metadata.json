@@ -1,0 +1,8 @@
+{
+  "name": "Apex Hybrid — Allenamento & Nutrizione",
+  "description": "Tracker personale per allenamento ibrido (palestra, nuoto, recupero a cicli 6+1), nutrizione per ricomposizione corporea, guide biomeccaniche SVG e backup locale JSON.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
