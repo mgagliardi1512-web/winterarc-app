@@ -17,18 +17,18 @@
   #root {
     min-height: 100dvh;
     padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: 104px;
+    padding-bottom: 76px;
   }
 }
 
-/* Fix bottom navigation bar: equidistant top and bottom spacing on iPhone */
+/* Fix bottom navigation bar: compact & equidistant top/bottom padding */
 nav.fixed.bottom-0,
 footer.fixed.bottom-0,
 [class*="fixed"][class*="bottom-0"] {
   height: auto !important;
   min-height: 0 !important;
-  padding-top: 22px !important;
-  padding-bottom: 24px !important;
+  padding-top: 10px !important;
+  padding-bottom: 11px !important;
 }
 
 nav.fixed.bottom-0 > div,
@@ -47,7 +47,7 @@ footer.fixed.bottom-0 a,
   height: auto !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
-  gap: 6px !important;
+  gap: 5px !important;
 }
 
 nav.fixed.bottom-0 svg,
