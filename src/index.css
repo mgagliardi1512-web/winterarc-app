@@ -17,18 +17,18 @@
   #root {
     min-height: 100dvh;
     padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+    padding-bottom: 104px;
   }
 }
 
-/* Fix bottom navigation bar height, top spacing, and icon size without breaking 4-col grid */
+/* Fix bottom navigation bar: equidistant top and bottom spacing on iPhone */
 nav.fixed.bottom-0,
 footer.fixed.bottom-0,
 [class*="fixed"][class*="bottom-0"] {
   height: auto !important;
-  min-height: 68px !important;
-  padding-top: 10px !important;
-  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
+  min-height: 0 !important;
+  padding-top: 22px !important;
+  padding-bottom: 24px !important;
 }
 
 nav.fixed.bottom-0 > div,
@@ -45,9 +45,9 @@ footer.fixed.bottom-0 a,
 [class*="fixed"][class*="bottom-0"] button,
 [class*="fixed"][class*="bottom-0"] a {
   height: auto !important;
-  padding-top: 4px !important;
-  padding-bottom: 4px !important;
-  gap: 5px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  gap: 6px !important;
 }
 
 nav.fixed.bottom-0 svg,
@@ -65,4 +65,8 @@ header.fixed.top-0,
 [class*="sticky"][class*="top-0"],
 [class*="fixed"][class*="top-0"] {
   top: env(safe-area-inset-top, 0px) !important;
+}
+
+main {
+  padding-top: 12px !important;
 }
