@@ -17,15 +17,41 @@
   #root {
     min-height: 100dvh;
     padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
   }
 }
 
-/* Fix bottom navigation bar clearance on iPhone PWA standalone */
+/* Fix bottom navigation bar height, top spacing, and icon size on iPhone PWA */
 nav.fixed.bottom-0,
 footer.fixed.bottom-0,
 [class*="fixed"][class*="bottom-0"] {
-  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px) !important;
+  height: auto !important;
+  min-height: 68px !important;
+  padding-top: 10px !important;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+nav.fixed.bottom-0 button,
+nav.fixed.bottom-0 a,
+footer.fixed.bottom-0 button,
+footer.fixed.bottom-0 a,
+[class*="fixed"][class*="bottom-0"] button,
+[class*="fixed"][class*="bottom-0"] a {
+  height: auto !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+  gap: 5px !important;
+}
+
+nav.fixed.bottom-0 svg,
+footer.fixed.bottom-0 svg,
+[class*="fixed"][class*="bottom-0"] svg {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
 }
 
 /* Fix sticky/fixed top header clearance under Dynamic Island */
