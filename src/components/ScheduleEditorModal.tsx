@@ -86,7 +86,9 @@ export const ScheduleEditorModal: React.FC<ScheduleEditorModalProps> = ({
         const max = Math.max(min, merged.repMax);
         merged.repMin = min;
         merged.repMax = max;
-        merged.repRange = min === max ? `${min}` : `${min}-${max}`;
+        const baseRange = min === max ? `${min}` : `${min}-${max}`;
+        const existingSuffix = ex.repRange.match(/^\d+(?:-\d+)?(.*)$/)?.[1] ?? '';
+        merged.repRange = `${baseRange}${existingSuffix}`;
         return merged;
       })
     );
