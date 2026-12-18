@@ -350,7 +350,7 @@ export const WorkoutView: React.FC<WorkoutViewProps> = ({
                 sets.length <= 2
                   ? 'grid-cols-2'
                   : sets.length === 3
-                  ? 'grid-cols-3'
+                  ? 'grid-cols-2 sm:grid-cols-3'
                   : 'grid-cols-2 sm:grid-cols-4';
 
               return (
