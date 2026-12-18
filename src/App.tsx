@@ -56,13 +56,9 @@ const COMPOUND_REP_5_8_IDS = new Set([
   'w1_1',
   'w1_2',
   'w1_3',
-  'w1_4',
-  'w1_5',
-  'w1_6',
   'w2_1',
   'w2_2',
   'w2_3',
-  'w2_5',
 ]);
 
 type MainViewTab = 'allenamento' | 'nutrizione' | 'statistiche' | 'archivio';
@@ -189,7 +185,6 @@ export default function App() {
   });
   const [timerPinned, setTimerPinned] = useState(false);
   const timerIntervalRef = useRef<number | null>(null);
-  const timerEndTimeRef = useRef<number | null>(null);
 
   useEffect(() => {
     try {
@@ -210,51 +205,30 @@ export default function App() {
   useEffect(() => {
     if (!timer.isRunning) {
       if (timerIntervalRef.current) window.clearInterval(timerIntervalRef.current);
-      timerEndTimeRef.current = null;
       return;
     }
 
-    if (!timerEndTimeRef.current) {
-      timerEndTimeRef.current = Date.now() + timer.remainingSec * 1000;
-    }
-
-    const syncTimer = () => {
-      if (!timerEndTimeRef.current) return;
-      const diffSec = Math.ceil((timerEndTimeRef.current - Date.now()) / 1000);
-      if (diffSec <= 0) {
-        timerEndTimeRef.current = null;
-        if (timerIntervalRef.current) window.clearInterval(timerIntervalRef.current);
-        playFinishChime();
-        setTimer((prev) => ({
+    timerIntervalRef.current = window.setInterval(() => {
+      setTimer((prev) => {
+        if (!prev.isRunning) return prev;
+        if (prev.remainingSec <= 1) {
+          playFinishChime();
+          return {
+            ...prev,
+            remainingSec: 0,
+            isRunning: false,
+            justFinished: true,
+          };
+        }
+        return {
           ...prev,
-          remainingSec: 0,
-          isRunning: false,
-          justFinished: true,
-        }));
-      } else {
-        setTimer((prev) =>
-          prev.isRunning && prev.remainingSec !== diffSec
-            ? { ...prev, remainingSec: diffSec }
-            : prev
-        );
-      }
-    };
-
-    timerIntervalRef.current = window.setInterval(syncTimer, 250);
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible') {
-        syncTimer();
-      }
-    };
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    window.addEventListener('focus', syncTimer);
+          remainingSec: prev.remainingSec - 1,
+        };
+      });
+    }, 1000);
 
     return () => {
       if (timerIntervalRef.current) window.clearInterval(timerIntervalRef.current);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-      window.removeEventListener('focus', syncTimer);
     };
   }, [timer.isRunning]);
 
@@ -543,10 +517,14 @@ export default function App() {
       ...prev,
       exerciseCatalog: nextCatalog,
       swimTemplates: nextSwimTemplates,
-      cycles: prev.cycles.map((c) => ({
-        ...c,
-        weeks: syncCatalogToWeeks(c.weeks, nextCatalog),
-      })),
+      cycles: prev.cycles.map((c) =>
+        c.closedAt
+          ? c
+          : {
+              ...c,
+              weeks: syncCatalogToWeeks(c.weeks, nextCatalog),
+            }
+      ),
     }));
     showToast('Scheda aggiornata (serie e note preservate)');
   };
@@ -595,7 +573,6 @@ export default function App() {
   // Timer Actions
   const handleStartExerciseTimer = (ex: ExerciseDefinition) => {
     setTimerPinned(true);
-    timerEndTimeRef.current = Date.now() + ex.restSeconds * 1000;
     setTimer({
       activeExerciseId: ex.id,
       activeLabel: `Recupero · ${ex.name}`,
@@ -610,19 +587,16 @@ export default function App() {
     setTimerPinned(true);
     setTimer((prev) => {
       const nextRem = prev.remainingSec === 0 ? prev.durationSec : prev.remainingSec;
-      const willRun = !prev.isRunning;
-      timerEndTimeRef.current = willRun ? Date.now() + nextRem * 1000 : null;
       return {
         ...prev,
         remainingSec: nextRem,
         justFinished: false,
-        isRunning: willRun,
+        isRunning: !prev.isRunning,
       };
     });
   };
 
   const handleResetTimer = () => {
-    timerEndTimeRef.current = null;
     setTimer((prev) => ({
       ...prev,
       isRunning: false,
@@ -632,7 +606,6 @@ export default function App() {
   };
 
   const handleDismissPinnedTimer = () => {
-    timerEndTimeRef.current = null;
     setTimerPinned(false);
     setTimer((prev) => ({
       ...prev,
@@ -645,18 +618,12 @@ export default function App() {
   };
 
   const handleAdd15SecTimer = () => {
-    setTimer((prev) => {
-      const nextRem = prev.remainingSec + 15;
-      if (prev.isRunning && timerEndTimeRef.current) {
-        timerEndTimeRef.current += 15000;
-      }
-      return {
-        ...prev,
-        durationSec: Math.max(prev.durationSec, nextRem),
-        remainingSec: nextRem,
-        justFinished: false,
-      };
-    });
+    setTimer((prev) => ({
+      ...prev,
+      durationSec: Math.max(prev.durationSec, prev.remainingSec + 15),
+      remainingSec: prev.remainingSec + 15,
+      justFinished: false,
+    }));
   };
 
   // Nutrition Handlers
