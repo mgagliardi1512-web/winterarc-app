@@ -203,7 +203,13 @@ export function syncCatalogToWeeks(
       const existing =
         wk.palestra1[ex.id] ?? wk.palestra2[ex.id] ?? undefined;
 
-      let sets = existing?.sets ? [...existing.sets] : [];
+      let sets = existing?.sets
+        ? existing.sets.map((s) =>
+            !s.completed && (s.reps < ex.repMin || s.reps > ex.repMax)
+              ? { ...s, reps: ex.defaultReps }
+              : { ...s }
+          )
+        : [];
       if (sets.length < targetSetsCount) {
         while (sets.length < targetSetsCount) {
           sets.push({ completed: false, reps: ex.defaultReps });
